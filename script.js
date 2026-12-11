@@ -274,6 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let posicion = 1;
     let moviendose = false;
     let autoplay = null;
+    let pausadoPorHover = false;
 
     let arrastrando = false;
     let inicioX = 0;
@@ -349,10 +350,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    function iniciarAutoplay() {
+    function detenerAutoplay() {
         clearInterval(autoplay);
+        autoplay = null;
+    }
+
+    function iniciarAutoplay() {
+        detenerAutoplay();
+        if (pausadoPorHover) return;
         autoplay = setInterval(siguienteDiapositiva, 4000);
     }
+
+    cajaCarrusel.addEventListener("mouseenter", () => {
+        pausadoPorHover = true;
+        detenerAutoplay();
+    });
+
+    cajaCarrusel.addEventListener("mouseleave", () => {
+        pausadoPorHover = false;
+        iniciarAutoplay();
+    });
 
     
     flechaDerecha.addEventListener("click", () => {
@@ -421,7 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
         main section > p,
         main section > div > p,
         .trailer-presentacion,
-        .boton,
+        .preview .boton,
         .tarjeta-presentacion,
         .caracteristicas,
         .portada-juego,
@@ -429,6 +446,8 @@ document.addEventListener("DOMContentLoaded", () => {
         .puntos-carrusel,
         .filtros-personajes,
         .info-tarjetas,
+        .entrada,
+        .cartela,
         .lista-redes a,
         .cat,
         .formulario-contacto
@@ -455,4 +474,30 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".lista-redes a").forEach((red, i) => {
         red.style.animationDelay = `${i * 0.1}s`;
     });
+
+    document.querySelectorAll(".cartela").forEach((cartela, i) => {
+        cartela.style.animationDelay = `${i * 0.1}s`;
+    });
+
+
+
+    const botonLinterna = document.getElementById("boton-linterna");
+    const oscuridad = document.getElementById("oscuridad");
+
+    botonLinterna.addEventListener("click", () => {
+        const encendida = document.body.classList.toggle("linterna");
+
+        oscuridad.classList.toggle("volviendo", !encendida);
+
+        botonLinterna.setAttribute("aria-pressed", String(encendida));
+        botonLinterna.title = encendida ? "Encender las luces" : "Apagar las luces";
+    });
+
+    function moverLuz(evento) {
+        oscuridad.style.setProperty("--luz-x", `${evento.clientX}px`);
+        oscuridad.style.setProperty("--luz-y", `${evento.clientY}px`);
+    }
+
+    document.addEventListener("pointermove", moverLuz);
+    document.addEventListener("pointerdown", moverLuz);
 });

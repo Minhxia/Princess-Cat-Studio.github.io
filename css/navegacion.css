@@ -31,12 +31,12 @@
     filter:
         drop-shadow(0 0 0.625rem var(--color-principal-lila))
         drop-shadow(0 0 1.25rem var(--color-principal-rojo));
-        
-        transition:
-            transform 0.3s ease,
-            filter 0.3s ease;
 
-        animation: aparecer 1s ease backwards;
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+
+    animation: aparecer 1s ease backwards;
 }
 
 .logo-cabecera:hover {
@@ -61,8 +61,8 @@
     margin-left: -1.5rem;
     color: var(--color-texto);
     animation:
-    aparecer 1s ease 0.9s both,
-    rebotar 1.8s ease-in-out 1.9s infinite;
+        aparecer 1s ease 0.9s both,
+        rebotar 1.8s ease-in-out 1.9s infinite;
 }
 
 .flecha-bajar svg {

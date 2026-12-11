@@ -1,62 +1,187 @@
-
-#marketing {
-    --mk-acento: currentColor;
-    --mk-borde: color-mix(in srgb, currentColor 25%, transparent);
-    --mk-fondo: color-mix(in srgb, currentColor 6%, transparent);
-}
-
-#marketing h2 { margin: 3rem 0 1.2rem; text-align: center; }
-#marketing h3 { text-align: center; }
-
-.mk-gancho { max-width: 52rem; margin: 0 auto; text-align: center; }
-.mk-lema {
-    font-size: clamp(1.2rem, 3vw, 1.8rem);
-    letter-spacing: 0.15em;
-    font-weight: 700;
-    margin-bottom: 1rem;
-}
-.mk-gancho p { line-height: 1.7; }
-.mk-gancho .boton { margin-top: 1.5rem; display: flex; justify-content: center; }
-
-.mk-rejilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 20rem));
-    justify-content: center;
-    gap: 1.2rem;
-}
-.mk-tarjeta {
-    border: 1px solid var(--mk-borde);
-    background: var(--mk-fondo);
-    border-radius: 0.75rem;
-    padding: 1.2rem 1.3rem;
+#marketing > h2 {
+    margin: 3rem 0 1.25rem;
     text-align: center;
 }
-.mk-tarjeta h3 { margin: 0 0 0.5rem; }
-.mk-tarjeta p { margin: 0; line-height: 1.6; }
 
-.mk-ficha {
+.entrada {
+    display: flex;
+    max-width: 46rem;
+    margin: 1rem auto 0;
+    border: 0.25rem dotted var(--color-principal-lila);
+    border-radius: 0.5rem;
+    background-color: rgb(255 255 255 / 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.entrada:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 0 1.25rem rgb(205 168 79 / 0.45);
+}
+
+.entrada-info {
+    flex: 1;
+    min-width: 0;
+    padding: 1.5rem;
+}
+
+.entrada-info p {
+    margin: 0;
+    text-align: left;
+}
+
+.tipo-entrada {
+    color: var(--color-principal-lila);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+}
+
+.entrada h2 {
+    margin: 0.5rem 0;
+    color: var(--color-principal-lila);
+    font-family: "Titulos", Times, serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.frase-entrada {
+    font-style: italic;
+}
+
+.ficha-juego {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 18rem));
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem 1.25rem;
+    margin: 1.25rem 0 0;
+}
+
+.ficha-juego div {
+    padding-top: 0.5rem;
+    border-top: 0.0625rem dashed rgb(205 168 79 / 0.4);
+}
+
+.ficha-juego dt {
+    color: var(--color-principal-lila);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+}
+
+.ficha-juego dd {
+    margin: 0.2rem 0 0;
+}
+
+.entrada-talon {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-    gap: 0.8rem 1.5rem;
-    margin: 0 auto;
+    align-items: center;
+    flex: 0 0 13rem;
+    padding: 1.5rem 1rem;
+    border-left: 0.2rem dashed var(--color-principal-lila);
+}
+
+.entrada-talon p {
+    margin: 0;
     text-align: center;
 }
-.mk-ficha div { border-bottom: 1px solid var(--mk-borde); padding-bottom: 0.6rem; }
-.mk-ficha dt { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; }
-.mk-ficha dd { margin: 0.2rem 0 0; }
 
-.mk-texto { max-width: 52rem; margin: 0 auto; line-height: 1.7; text-align: center; }
+.admite {
+    color: var(--color-principal-lila);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+}
 
-.mk-marca {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 20rem));
-    justify-content: center;
-    gap: 1.5rem;
+.numero-jugadores {
+    font-family: "Titulos", Times, serif;
+    font-size: 4rem;
+    line-height: 1;
+}
+
+.entrada-talon .edad {
+    margin-top: 0.75rem;
+    padding: 0.25rem 0.75rem 0.1rem;
+    border-radius: 999px;
+    background-color: var(--color-principal-rojo);
+    color: var(--color-texto);
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.entrada-talon .boton {
+    margin: 1rem 0 0;
+}
+
+.entrada-talon .boton a {
+    padding: 0.85rem 0.75rem 0.65rem;
+    font-size: 0.8rem;
     text-align: center;
 }
-.mk-marca h3 { margin: 0 0 0.4rem; }
-.mk-marca p { margin: 0; line-height: 1.6; }
 
-.mk-cta { margin-top: 3rem; text-align: center; }
-.mk-cta .boton { margin-top: 1rem; display: flex; justify-content: center; }
+.cartelas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.25rem;
+}
+
+.cartela {
+    padding: 1.25rem;
+    border: 0.2rem dotted var(--color-principal-lila);
+    border-radius: 0.5rem;
+    background-color: rgb(255 255 255 / 0.03);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cartela:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 0 1.25rem rgb(205 168 79 / 0.45);
+}
+
+.imagen-cartela {
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    margin: 0 auto 0.75rem;
+    border: 0.2rem solid var(--color-principal-lila);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.cartela h3 {
+    margin: 0.25rem 0 0.5rem;
+    font-family: "Titulos", Times, serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.cartela p {
+    margin: 0;
+    text-align: center;
+}
+
+.cartela .numero-cartela {
+    color: var(--color-principal-lila);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.1rem;
+}
+
+@media (max-width: 40rem) {
+
+    .entrada {
+        flex-direction: column;
+    }
+
+    .entrada-talon {
+        flex-basis: auto;
+        border-left: none;
+        border-top: 0.2rem dashed var(--color-principal-lila);
+    }
+}

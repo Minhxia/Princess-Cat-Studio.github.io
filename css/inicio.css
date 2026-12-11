@@ -9,7 +9,7 @@
 .trailer-presentacion {
     width: 100%;
     max-width: 75rem;
-    margin: 2.5rem auto;
+    margin: 0 auto 2.5rem;
     
 }
 .trailer-presentacion video {

@@ -275,6 +275,8 @@
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
     border-radius: 0.3rem;
     background: linear-gradient(145deg, rgb(205 168 79 / 0.25), rgb(189 9 53 / 0.25));
 }

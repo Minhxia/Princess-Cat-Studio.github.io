@@ -33,7 +33,6 @@
     box-shadow:
         0 0 20px var(--color-principal-lila),
         0 0.625rem 30px var(--color-principal-rojo);
-        z-index: 1000;
 }
 .equipo:has(.tarjeta-presentacion:hover) > .tarjeta-presentacion:not(:hover){
     filter: blur(10px);
